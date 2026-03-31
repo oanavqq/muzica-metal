@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>METAL — Subtipurile unui Gen Legendar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Share+Tech+Mono&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --dark: #0f0f0f;
+      --card-bg: #131313;
+      --border: #2a2a2a;
+      --text: #d4d0c8;
+      --muted: #6b6760;
+      --white: #f0ece0;
+      --accent-red: #c0392b;
+      --accent-orange: #e67e22;
+      --accent-gold: #d4a017;
+      --accent-blue: #2980b9;
+      --accent-green: #27ae60;
+      --accent-purple: #8e44ad;
+      --accent-teal: #16a085;
+      --accent-crimson: #922b21;
+      --accent-silver: #95a5a6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+      cursor: crosshair;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(192,57,43,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(30,30,30,0.8) 0%, transparent 60%),
+        linear-gradient(180deg, #080808 0%, #0a0808 50%, #080808 100%);
+    }
+
+    /* Animated grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(192,57,43,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192,57,43,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.4em;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 18vw, 220px);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-shadow:
+        0 0 80px rgba(192,57,43,0.3),
+        0 2px 0 rgba(0,0,0,0.8);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--accent-red);
+      font-size: 0.28em;
+      letter-spacing: 0.35em;
+      text-shadow: none;
+      font-family: 'Share Tech Mono', monospace;
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      margin: 32px auto 0;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 18px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      animation: pulse 2s ease infinite;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(var(--accent-red), transparent);
+    }
+
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--accent-red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0 14px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      border-bottom-color: var(--accent-red);
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section-header {
+      padding: 100px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--accent-red);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--card-accent, var(--accent-red));
+      transition: height 0.4s ease;
+    }
+
+    .card:hover { background: #161616; }
+    .card:hover::before { height: 100%; }
+
+    .card-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      line-height: 1;
+      color: var(--border);
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      transition: color 0.3s;
+      user-select: none;
+    }
+
+    .card:hover .card-number {
+      color: var(--card-accent, var(--accent-red));
+      opacity: 0.2;
+    }
+
+    .card-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent-red));
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+
+    .card-subtitle {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .card-desc {
+      font-size: 15.5px;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .card-bands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .band-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .card:hover .band-tag {
+      border-color: var(--card-accent, var(--accent-red));
+      color: var(--text);
+    }
+
+    .card-char {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .char-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .char-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      width: 90px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .char-bar {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .char-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      background: var(--card-accent, var(--accent-red));
+      width: 0;
+      transition: width 1s ease 0.2s;
+    }
+
+    .card:hover .char-fill {
+      width: var(--fill-width, 50%);
+    }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      padding: 100px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      margin-top: 60px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(var(--accent-red), var(--border) 80%, transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+    .tl-dot {
+      position: absolute;
+      left: -44px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-red);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-red);
+    }
+
+    .tl-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .tl-text {
+      color: var(--muted);
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      padding: 100px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 300px;
+      color: rgba(192,57,43,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .quote-text {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(22px, 3.5vw, 38px);
+      font-style: italic;
+      color: var(--white);
+      max-width: 700px;
+      margin: 0 auto 24px;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .quote-author {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--accent-red);
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--border);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .section-header { padding: 60px 20px 40px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .card { padding: 32px 24px; }
+      .timeline-section { padding: 60px 20px; }
+      .timeline { padding-left: 28px; }
+      .tl-dot { left: -32px; }
+      footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// ghid complet</p>
+    <h1 class="hero-title">
+      METAL
+      <span>subtipurile unui gen legendar</span>
+    </h1>
+    <p class="hero-desc">
+      De la riffuri grele la blast beat-uri furibunde — o călătorie prin cele mai importante subgenuri ale muzicii metal.
+    </p>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">METAL</div>
+  <ul class="nav-links">
+    <li><a href="#subgenuri">Subgenuri</a></li>
+    <li><a href="#istorie">Istorie</a></li>
+    <li><a href="#citat">Citat</a></li>
+  </ul>
+</nav>
+
+<!-- SUBGENURI -->
+<div id="subgenuri">
+  <div class="section-header">
+    <div class="section-label">01 — clasificare</div>
+    <h2 class="section-title">Subgenurile<br>Metalului</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- 1. Heavy Metal -->
+    <div class="card" style="--card-accent: #c0392b;">
+      <div class="card-number">01</div>
+      <div class="card-tag">// originea</div>
+      <div class="card-title">Heavy Metal</div>
+      <div class="card-subtitle">1969 — prezent · Regatul Unit / SUA</div>
+      <p class="card-desc">
+        Părintele tuturor subgenurilor. Caracterizat prin chitare electrice distorsionate, riffuri puternice, baterie marcată și vocale dramatice. A luat naștere din blues-rock și hard rock la sfârșitul anilor '60, cu trupe ca Black Sabbath și Led Zeppelin drept pionieri.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Black Sabbath</span>
+        <span class="band-tag">Iron Maiden</span>
+        <span class="band-tag">Judas Priest</span>
+        <span class="band-tag">Dio</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 55%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 45%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 65%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Thrash Metal -->
+    <div class="card" style="--card-accent: #e67e22;">
+      <div class="card-number">02</div>
+      <div class="card-tag">// viteza maximă</div>
+      <div class="card-title">Thrash Metal</div>
+      <div class="card-subtitle">1980s · San Francisco / Germania</div>
+      <p class="card-desc">
+        Rapid, agresiv și tehnic. Thrash-ul combină viteza punk-ului cu tehnica heavy metal, creând unul dintre cele mai influente subgenuri. Riffuri rapide, schimbări bruște de ritm și versuri despre teme sociale și politice sunt trăsăturile sale definitorii.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Metallica</span>
+        <span class="band-tag">Slayer</span>
+        <span class="band-tag">Megadeth</span>
+        <span class="band-tag">Anthrax</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 85%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 90%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 60%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Death Metal -->
+    <div class="card" style="--card-accent: #8b0000;">
+      <div class="card-number">03</div>
+      <div class="card-tag">// extremul suprem</div>
+      <div class="card-title">Death Metal</div>
+      <div class="card-subtitle">1983 — prezent · Florida / Europa</div>
+      <p class="card-desc">
+        Un dintre cele mai extreme forme de metal. Definit prin vocale gutturale profunde (growl), chitare acordate jos, blast beat-uri la tobe și tematici legate de moarte, violență și filozofie nihilistă. Tehnic extrem și brutal în egală măsură.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Death</span>
+        <span class="band-tag">Cannibal Corpse</span>
+        <span class="band-tag">Morbid Angel</span>
+        <span class="band-tag">Obituary</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 95%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 88%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 98%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Black Metal -->
+    <div class="card" style="--card-accent: #5d6d7e;">
+      <div class="card-number">04</div>
+      <div class="card-tag">// glacial și obscur</div>
+      <div class="card-title">Black Metal</div>
+      <div class="card-subtitle">1980s — prezent · Norvegia / Suedia</div>
+      <p class="card-desc">
+        Atmosferic, rece și rebel. Black metal-ul norvegian a apărut ca o reacție împotriva death metal-ului, adoptând un sunet raw, producție minimalistă și tematici sataniste sau păgâne. Chitarele „tremolo picked", blast beat-urile și vocal-urile strigăte sunt esențiale.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Mayhem</span>
+        <span class="band-tag">Burzum</span>
+        <span class="band-tag">Darkthrone</span>
+        <span class="band-tag">Emperor</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 80%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 75%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 100%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Power Metal -->
+    <div class="card" style="--card-accent: #d4a017;">
+      <div class="card-number">05</div>
+      <div class="card-tag">// epic și melodic</div>
+      <div class="card-title">Power Metal</div>
+      <div class="card-subtitle">1980s — prezent · Germania / Finlanda</div>
+      <p class="card-desc">
+        Melodic, epic și plin de energie pozitivă. Power metal-ul se caracterizează prin vocale de tenor cu mult vibrato, riffuri rapide dar melodioase, tempoouri ridicate și versuri despre eroi, bătălii și fantezie. Opusul sonic al black metal-ului.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Helloween</span>
+        <span class="band-tag">Blind Guardian</span>
+        <span class="band-tag">Stratovarius</span>
+        <span class="band-tag">DragonForce</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 40%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 80%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 25%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Doom Metal -->
+    <div class="card" style="--card-accent: #27ae60;">
+      <div class="card-number">06</div>
+      <div class="card-tag">// lent și apăsător</div>
+      <div class="card-title">Doom Metal</div>
+      <div class="card-subtitle">1970s — prezent · Regatul Unit / SUA</div>
+      <p class="card-desc">
+        Lent, greu și melancolic. Doom metal-ul se inspiră din primele Black Sabbath — tempo lent, chitare extrem de distorsionate și atmosferă deprimantă. Transmite o senzație apăsătoare de deznădejde și inevitabilitate. Unele subramuri (funeral doom) sunt aproape ambientale.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Candlemass</span>
+        <span class="band-tag">My Dying Bride</span>
+        <span class="band-tag">Electric Wizard</span>
+        <span class="band-tag">Paradise Lost</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 50%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 15%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 90%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Groove Metal -->
+    <div class="card" style="--card-accent: #2980b9;">
+      <div class="card-number">07</div>
+      <div class="card-tag">// ritm și putere</div>
+      <div class="card-title">Groove Metal</div>
+      <div class="card-subtitle">1990s · Texas / SUA</div>
+      <p class="card-desc">
+        Apărut din thrash metal ca o reacție mai calmă și mai ritmică. Groove metal se concentrează pe riffuri sincopate, tempo mediu-rapid și un groove pronunțat care face muzica să fie irezistibil de dat din cap. Mai puțin tehnic, dar cu mare impact fizic.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Pantera</span>
+        <span class="band-tag">Sepultura</span>
+        <span class="band-tag">Lamb of God</span>
+        <span class="band-tag">Damageplan</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 75%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 60%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 55%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Progressive Metal -->
+    <div class="card" style="--card-accent: #8e44ad;">
+      <div class="card-number">08</div>
+      <div class="card-tag">// complex și tehnic</div>
+      <div class="card-title">Progressive Metal</div>
+      <div class="card-subtitle">1980s — prezent · SUA / Europa</div>
+      <p class="card-desc">
+        Fuziunea dintre metal și rock progresiv. Caracterizat prin structuri complexe, schimbări de tempo și tonalitate, instrumente de tastatură și versuri conceptuale sau filozofice. Albumele sunt adesea concepte complete, nu simple colecții de piese.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Dream Theater</span>
+        <span class="band-tag">Tool</span>
+        <span class="band-tag">Opeth</span>
+        <span class="band-tag">Symphony X</span>
+        <span class="band-tag">Sleep Token</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 55%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 60%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 50%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Folk Metal -->
+    <div class="card" style="--card-accent: #16a085;">
+      <div class="card-number">09</div>
+      <div class="card-tag">// tradiție și putere</div>
+      <div class="card-title">Folk Metal</div>
+      <div class="card-subtitle">1990s — prezent · Finlanda / Europa</div>
+      <p class="card-desc">
+        O fuziune surprinzătoare între metal și muzica tradițională. Folk metal integrează instrumente acustice tradiționale (vioară, flaut, cimpoi, mandolină) în structuri metal. Tematica se concentrează pe mitologie, natură și tradiții precreștine.
+      </p>
+      <div class="card-bands">
+        <span class="band-tag">Finntroll</span>
+        <span class="band-tag">Ensiferum</span>
+        <span class="band-tag">Eluveitie</span>
+        <span class="band-tag">Korpiklaani</span>
+      </div>
+      <div class="card-char">
+        <div class="char-row">
+          <span class="char-label">Agresivitate</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 60%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Viteză</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 70%;"></div></div>
+        </div>
+        <div class="char-row">
+          <span class="char-label">Întuneric</span>
+          <div class="char-bar"><div class="char-fill" style="--fill-width: 40%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="istorie">
+  <div class="section-label">02 — cronologie</div>
+  <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,80px);color:var(--white);line-height:1;">Evoluția<br>Metalului</h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1968 — 1970</div>
+      <div class="tl-title">Nașterea Heavy Metal</div>
+      <p class="tl-text">Black Sabbath lansează primul album și definesc sonoritatea care va da naștere unui întreg univers muzical. Led Zeppelin și Deep Purple contribuie la formarea bazelor.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1975 — 1982</div>
+      <div class="tl-title">New Wave of British Heavy Metal</div>
+      <p class="tl-text">Iron Maiden, Judas Priest și Motörhead duc metalul la un nou nivel de energie și tehnicitate, influențând toate subgenurile care urmează.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1983 — 1988</div>
+      <div class="tl-title">Big Four & Thrash Revolution</div>
+      <p class="tl-text">Metallica, Slayer, Megadeth și Anthrax lansează albume definitorii. Thrash metalul devine forța dominantă a scenei underground globale.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1988 — 1994</div>
+      <div class="tl-title">Explozia Death & Black Metal</div>
+      <p class="tl-text">Florida aduce death metalul, Norvegia răspunde cu black metalul. Extremele genului sunt stabilite definitiv. Scena norveggiană devine notorie și legendară.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1995 — 2005</div>
+      <div class="tl-title">Diversificarea Subgenurilor</div>
+      <p class="tl-text">Power metal, folk metal, melodic death metal, doom metal — fiecare subgen își găsește audiența proprie. Metalul devine un ecosistem global cu zeci de ramuri.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2005 — prezent</div>
+      <div class="tl-title">Era Modernă</div>
+      <p class="tl-text">Internetul democratizează accesul la metal. Trupe din Asia, America Latină și Africa iau locul pe scena globală. Fuziunile între subgenuri creează constant noi sonorități.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section" id="citat">
+  <p class="quote-text">
+    „Metalul nu este un gen muzical. Este o stare de spirit, o filozofie, un mod de a fi în lume."
+  </p>
+  <p class="quote-author">— spirit colectiv al scenei metal</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">METAL</div>
+  <p class="footer-text">// ghid despre subgenurile muzicii metal</p>
+</footer>
+
+<script>
+  // Intersection Observer pentru timeline
+  const items = document.querySelectorAll('.tl-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(item => observer.observe(item));
+
+  // Animație bare la hover pe carduri (fallback JS pentru browsere mai vechi)
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.querySelectorAll('.char-fill').forEach(fill => {
+        fill.style.width = fill.style.getPropertyValue('--fill-width') || fill.parentElement?.previousElementSibling?.textContent;
+      });
+    });
+  });
+</script>
+</body>
+</html>
